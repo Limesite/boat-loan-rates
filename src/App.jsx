@@ -11,11 +11,31 @@ const BASE_RATES = [
   { termYears: 20, termMonths: 240, newRate: 7.74, newApr: 7.99, usedRate: 8.24, usedApr: 8.49 },
 ]
 
-const CREDIT_TIERS = [
-  { label: 'Excellent (750+)', value: 'excellent', adj: 0 },
-  { label: 'Good (700-749)', value: 'good', adj: 0.5 },
-  { label: 'Fair (650-699)', value: 'fair', adj: 1.25 },
+const CREDIT_PRESETS = [
+  { label: 'Outstanding 800+', min: 800, max: 850, adj: -0.25 },
+  { label: 'Excellent 780 - 799', min: 780, max: 799, adj: 0 },
+  { label: 'Very good 740 - 779', min: 740, max: 779, adj: 0.25 },
+  { label: 'Fairly good 720 - 739', min: 720, max: 739, adj: 0.5 },
+  { label: 'Good 700 - 719', min: 700, max: 719, adj: 0.75 },
+  { label: 'Decent 680 - 699', min: 680, max: 699, adj: 1.0 },
+  { label: 'Average 660 - 679', min: 660, max: 679, adj: 1.25 },
 ]
+function getCreditAdj(score) {
+  const s = Number(score)
+  if (s >= 800) return -0.25
+  if (s >= 780) return 0
+  if (s >= 740) return 0.25
+  if (s >= 720) return 0.5
+  if (s >= 700) return 0.75
+  if (s >= 680) return 1.0
+  if (s >= 660) return 1.25
+  return 1.5
+}
+function getCreditLabel(score) {
+  const s = Number(score)
+  const p = CREDIT_PRESETS.find(p => s >= p.min && s <= p.max)
+  return p ? p.label : `Score: ${s}`
+}
 
 const SORT_OPTIONS = [
   { label: 'Low Rate', value: 'lowRate' },
@@ -37,13 +57,14 @@ export default function App() {
   const [loanType, setLoanType] = useState('new')
   const [boatValue, setBoatValue] = useState(75000)
   const [downPayment, setDownPayment] = useState(15000)
-  const [creditTier, setCreditTier] = useState('excellent')
+  const [creditScore, setCreditScore] = useState(740)
+  const [creditOpen, setCreditOpen] = useState(false)
   const [autoDraft, setAutoDraft] = useState(false)
   const [typeFilter, setTypeFilter] = useState('all')
   const [termFilter, setTermFilter] = useState('all')
   const [sortBy, setSortBy] = useState('lowRate')
 
-  const [applied, setApplied] = useState({ loanType: 'new', boatValue: 75000, downPayment: 15000, creditTier: 'excellent', autoDraft: false })
+  const [applied, setApplied] = useState({ loanType: 'new', boatValue: 75000, downPayment: 15000, creditScore: 740, autoDraft: false })
 
   const [calcTerm, setCalcTerm] = useState(120)
   const [calcRate, setCalcRate] = useState(6.99)
@@ -59,12 +80,12 @@ export default function App() {
     const pct = isNaN(v) ? 0 : Math.min(v, 100)
     setDownPayment(Math.round(boatValue * pct / 100))
   }
-  const applyRates = () => setApplied({ loanType, boatValue, downPayment, creditTier, autoDraft })
+  const applyRates = () => setApplied({ loanType, boatValue, downPayment, creditScore, autoDraft })
 
   const aLoanAmount = Math.max(0, applied.boatValue - applied.downPayment)
-  const aCreditAdj = CREDIT_TIERS.find(c => c.value === applied.creditTier).adj
+  const aCreditAdj = getCreditAdj(applied.creditScore)
   const aDraftDiscount = applied.autoDraft ? 0.25 : 0
-  const aCreditLabel = CREDIT_TIERS.find(c => c.value === applied.creditTier).label
+  const aCreditLabel = getCreditLabel(applied.creditScore)
   const allTerms = [...new Set(BASE_RATES.map(r => r.termYears))].filter(t => t <= 7)
 
   const rateCards = useMemo(() => {
@@ -147,13 +168,16 @@ export default function App() {
               <input className="pct-input" type="text" value={downPct + '%'} onChange={handleDownPct} />
             </div>
           </div>
-          <div className="field">
+          <div className="field credit-field">
             <div className="field-label">Credit Score</div>
-            <div className="field-input">
-              <select value={creditTier} onChange={e => setCreditTier(e.target.value)}>
-                {CREDIT_TIERS.map(c => <option key={c.value} value={c.value}>{c.label}</option>)}
-              </select>
+            <div className="field-input" onClick={() => setCreditOpen(!creditOpen)}>
+              <input type="text" value={creditScore} onChange={e => { const v = parseInt(e.target.value.replace(/[^0-9]/g, ''), 10); setCreditScore(isNaN(v) ? 0 : Math.min(v, 850)) }} onClick={e => e.stopPropagation()} />
             </div>
+            <div className="credit-hint">Enter a score between 500-850</div>
+            {creditOpen && <div className="credit-dropdown">
+              <div className="credit-dropdown-title">OR SELECT A PRESET RANGE</div>
+              {CREDIT_PRESETS.map(p => <div key={p.label} className={`credit-option${creditScore >= p.min && creditScore <= p.max ? ' active' : ''}`} onClick={() => { setCreditScore(p.min); setCreditOpen(false) }}>{p.label}</div>)}
+            </div>}
           </div>
           <button className="btn-see-rates" onClick={applyRates}>See Rates</button>
         </div>
