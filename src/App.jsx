@@ -56,7 +56,7 @@ export default function App() {
   const creditAdj = CREDIT_TIERS.find(c => c.value === creditTier).adj
   const draftDiscount = autoDraft ? 0.25 : 0
   const creditLabel = CREDIT_TIERS.find(c => c.value === creditTier).label
-  const allTerms = [...new Set(BASE_RATES.map(r => r.termYears))]
+  const allTerms = [...new Set(BASE_RATES.map(r => r.termYears))].filter(t => t <= 7)
 
   const rateCards = useMemo(() => {
     let cards = []
@@ -219,6 +219,7 @@ export default function App() {
                     <div className="sub-label">Term</div>
                   </div>
                 </div>
+                <button className="btn-get-started">Get Started</button>
               </div>
               {i === CTA_INDEX && (
                 <div className="cta-inline" key="cta">
@@ -235,8 +236,9 @@ export default function App() {
             </>
           ))}
         </div>
+      </div>
 
-        <div className="calculator">
+      <div className="calculator">
           <h2>Payment Calculator</h2>
           <div className="calc-grid">
             <div className="calc-group slider-group">
@@ -277,9 +279,8 @@ export default function App() {
           </div>
         </div>
 
-        <div className="disclaimer">
-          Rates shown are for qualified borrowers. Actual rate will vary based on creditworthiness, loan-to-value ratio, boat age, and other factors. All loans subject to credit approval. Rates subject to change without notice. Auto draft discount of 0.25% requires enrollment in automatic payments.
-        </div>
+      <div className="disclaimer">
+        Rates shown are for qualified borrowers. Actual rate will vary based on creditworthiness, loan-to-value ratio, boat age, and other factors. All loans subject to credit approval. Rates subject to change without notice. Auto draft discount of 0.25% requires enrollment in automatic payments.
       </div>
     </div>
   )
