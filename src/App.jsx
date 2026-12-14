@@ -193,7 +193,7 @@ export default function App() {
           {loanType !== 'refinance' && (
             <div className="filter-pills">
               {['all', 'new', 'used'].map(f => (
-                <button key={f} className={typeFilter === f ? 'active' : ''} onClick={() => setTypeFilter(f)}>
+                <button key={f} className={typeFilter === f ? `active active-${f}` : ''} onClick={() => setTypeFilter(f)}>
                   {f.toUpperCase()}
                 </button>
               ))}
@@ -224,7 +224,7 @@ export default function App() {
         </div>
 
         <div className="rate-rows">
-          {rateCards.map((card, i) => (
+          {rateCards.slice(0, 7).map((card, i) => (
             <>
               <div className="rate-row" key={card.type + '-' + card.termMonths}>
                 <div className={`badge-col ${card.type === 'new' ? 'new-badge' : card.type === 'used' ? 'used-badge' : 'refi-badge'}`}>
