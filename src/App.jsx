@@ -58,7 +58,6 @@ export default function App() {
   const [boatValue, setBoatValue] = useState(75000)
   const [downPayment, setDownPayment] = useState(15000)
   const [creditScore, setCreditScore] = useState(740)
-  const [creditOpen, setCreditOpen] = useState(false)
   const [autoDraft, setAutoDraft] = useState(false)
   const [typeFilter, setTypeFilter] = useState('all')
   const [termFilter, setTermFilter] = useState('all')
@@ -168,16 +167,13 @@ export default function App() {
               <input className="pct-input" type="text" value={downPct + '%'} onChange={handleDownPct} />
             </div>
           </div>
-          <div className="field credit-field">
+          <div className="field">
             <div className="field-label">Credit Score</div>
-            <div className="field-input" onClick={() => setCreditOpen(!creditOpen)}>
-              <input type="text" value={creditScore} onChange={e => { const v = parseInt(e.target.value.replace(/[^0-9]/g, ''), 10); setCreditScore(isNaN(v) ? 0 : Math.min(v, 850)) }} onClick={e => e.stopPropagation()} />
+            <div className="field-input">
+              <select value={creditScore} onChange={e => setCreditScore(Number(e.target.value))}>
+                {CREDIT_PRESETS.map(p => <option key={p.min} value={p.min}>{p.label}</option>)}
+              </select>
             </div>
-            <div className="credit-hint">Enter a score between 500-850</div>
-            {creditOpen && <div className="credit-dropdown">
-              <div className="credit-dropdown-title">OR SELECT A PRESET RANGE</div>
-              {CREDIT_PRESETS.map(p => <div key={p.label} className={`credit-option${creditScore >= p.min && creditScore <= p.max ? ' active' : ''}`} onClick={() => { setCreditScore(p.min); setCreditOpen(false) }}>{p.label}</div>)}
-            </div>}
           </div>
           <button className="btn-see-rates" onClick={applyRates}>See Rates</button>
         </div>
