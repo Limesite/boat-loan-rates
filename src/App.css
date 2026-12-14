@@ -130,6 +130,7 @@
   min-width: 0;
   font-family: inherit;
 }
+.field-input select { padding-right: 12px; }
 .field-input .suffix {
   padding: 14px 14px 14px 0;
   font-size: 0.82rem;
@@ -143,11 +144,11 @@
 }
 .field-input .pct-input {
   width: 60px;
-  text-align: center;
+  text-align: right;
   border: none;
   outline: none;
   font-size: 0.95rem;
-  padding: 14px 8px;
+  padding: 14px 16px 14px 8px;
   color: #1a1a2e;
   font-family: inherit;
 }
