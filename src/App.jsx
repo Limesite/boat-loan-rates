@@ -142,15 +142,6 @@ export default function App() {
           </div>
         </div>
 
-        <div className="section-label">Vehicle Type</div>
-        <div className="pill-toggle">
-          {['new', 'used', 'refinance'].map(t => (
-            <button key={t} className={loanType === t ? 'active' : ''} onClick={() => setLoanType(t)}>
-              {t.charAt(0).toUpperCase() + t.slice(1)}
-            </button>
-          ))}
-        </div>
-
         <div className="input-row">
           <div className="field">
             <div className="field-label">Boat Value</div>
