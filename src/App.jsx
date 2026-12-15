@@ -245,7 +245,7 @@ export default function App() {
               {i === CTA_INDEX && (
                 <div className="cta-inline" key="cta">
                   <div className="cta-left">
-                    <div className="cta-icon"><img src="/icon-boat.png" alt="Boat" style={{width:'24px',height:'24px',objectFit:'contain'}} /></div>
+                    <div className="cta-icon"><img src="/icon-boat.png" alt="Boat" style={{width:'30px',height:'30px',objectFit:'contain'}} /></div>
                     <div>
                       <div className="cta-title">Ready to start your application?</div>
                       <div className="cta-sub">Our team will walk you through your options.</div>
@@ -315,14 +315,6 @@ export default function App() {
               <div className="modal-rate-value">{modalCard.rate.toFixed(2)}% / {modalCard.apr.toFixed(2)}%</div>
               <div className="modal-rate-sublabel">Rate / APR</div>
               <div className="modal-rate-details">{modalCard.termYears} years &middot; {fmt(aLoanAmount)} &middot; Est. {fmt(Math.round(modalCard.monthly))}/mo</div>
-            </div>
-            <div className="modal-section-label">Which boat are you financing?</div>
-            <div className="modal-fields">
-              <select defaultValue=""><option value="" disabled>Year (e.g., 2023)</option></select>
-              <select defaultValue=""><option value="" disabled>Make (e.g., Boston Whaler)</option></select>
-            </div>
-            <div className="modal-fields-full">
-              <select defaultValue=""><option value="" disabled>Model (e.g., Montauk)</option></select>
             </div>
             <div className="modal-email-row">
               <input type="email" placeholder="Enter your email" />
